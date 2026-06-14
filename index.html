@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOHEMIA - Sistema Premium</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Cursor glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Partículas animadas de fondo -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <!-- Puntos flotantes extra -->
+        <div class="particle-dot" style="width:3px;height:3px;left:15%;animation-duration:12s;animation-delay:0s;"></div>
+        <div class="particle-dot" style="width:2px;height:2px;left:28%;animation-duration:18s;animation-delay:2s;"></div>
+        <div class="particle-dot" style="width:4px;height:4px;left:42%;animation-duration:14s;animation-delay:4s;"></div>
+        <div class="particle-dot" style="width:2px;height:2px;left:57%;animation-duration:16s;animation-delay:1s;"></div>
+        <div class="particle-dot" style="width:3px;height:3px;left:70%;animation-duration:11s;animation-delay:6s;"></div>
+        <div class="particle-dot" style="width:2px;height:2px;left:82%;animation-duration:19s;animation-delay:3s;"></div>
+        <div class="particle-dot" style="width:5px;height:5px;left:91%;animation-duration:13s;animation-delay:7s;"></div>
+        <div class="particle-dot" style="width:2px;height:2px;left:5%;animation-duration:20s;animation-delay:9s;"></div>
+        <div class="particle-dot" style="width:3px;height:3px;left:35%;animation-duration:15s;animation-delay:5s;"></div>
+        <div class="particle-dot" style="width:2px;height:2px;left:64%;animation-duration:17s;animation-delay:8s;"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">🍺</div>
+                <div class="logo-text">
+                    <h1>BOHEMIA</h1>
+                    <p id="header-subtitle">Sistema Premium</p>
+                </div>
+            </div>
+            <div class="header-user">
+                <p id="currentUser" class="current-user"></p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- ==================== PANTALLA DE BIENVENIDA ==================== -->
+        <div id="welcomeScreen" class="screen welcome-screen active">
+            <div class="welcome-hero">
+                <div class="hero-icon-big">✨</div>
+                <h2 class="hero-title">Bienvenido al Sistema</h2>
+                <p class="hero-subtitle">Selecciona tu rol para comenzar</p>
+            </div>
+            
+            <div class="role-grid">
+                <div class="role-card card-purple" onclick="showLogin()">
+                    <div class="card-glow"></div>
+                    <div class="role-icon">👤</div>
+                    <h3>MESERO/A</h3>
+                    <p>Gestión de pedidos y mesas</p>
+                </div>
+                
+                <div class="role-card card-orange" onclick="selectRole('kitchen')">
+                    <div class="card-glow"></div>
+                    <div class="role-icon">🔥</div>
+                    <h3>COCINA</h3>
+                    <p>Pedidos pendientes</p>
+                </div>
+                
+                <div class="role-card card-blue" onclick="showCashierLogin()">
+                    <div class="card-glow"></div>
+                    <div class="role-icon">💰</div>
+                    <h3>CAJA</h3>
+                    <p>Cierre y reportes</p>
+                </div>
+                
+                <div class="role-card card-green" onclick="showAdminLogin()">
+                    <div class="card-glow"></div>
+                    <div class="role-icon">⚙️</div>
+                    <h3>ADMIN</h3>
+                    <p>Gestión del menú</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== LOGIN MESERO ==================== -->
+        <div id="loginScreen" class="screen login-screen">
+            <button class="back-btn" onclick="backToWelcome()">
+                <span>←</span> Volver
+            </button>
+            
+            <div class="login-box">
+                <div class="login-icon-big">👤</div>
+                <h2>Iniciar Sesión</h2>
+                <p class="login-subtitle">Ingresa tus credenciales de mesero/a</p>
+                
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="input-wrapper">
+                        <label for="username">👤 Usuario</label>
+                        <input type="text" id="username" placeholder="Ingresa tu usuario" required>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <label for="password">🔒 Contraseña</label>
+                        <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span>Ingresar</span>
+                        <div class="btn-shine"></div>
+                    </button>
+                    
+                    <div id="loginError" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== LOGIN CAJA ==================== -->
+        <div id="cashierLoginScreen" class="screen login-screen">
+            <button class="back-btn" onclick="backToWelcomeFromCashier()">
+                <span>←</span> Volver
+            </button>
+            
+            <div class="login-box">
+                <div class="login-icon-big">💰</div>
+                <h2>Acceso a Caja</h2>
+                <p class="login-subtitle">Solo personal autorizado</p>
+                
+                <form id="cashierLoginForm" onsubmit="handleCashierLogin(event)">
+                    <div class="input-wrapper">
+                        <label for="cashierUsername">👤 Usuario</label>
+                        <input type="text" id="cashierUsername" placeholder="Ingresa tu usuario" required>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <label for="cashierPassword">🔒 Contraseña</label>
+                        <input type="password" id="cashierPassword" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span>Acceder a Caja</span>
+                        <div class="btn-shine"></div>
+                    </button>
+                    
+                    <div id="cashierLoginError" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== LOGIN ADMIN ==================== -->
+        <div id="adminLoginScreen" class="screen login-screen">
+            <button class="back-btn" onclick="backToWelcomeFromAdmin()">
+                <span>←</span> Volver
+            </button>
+            
+            <div class="login-box">
+                <div class="login-icon-big">⚙️</div>
+                <h2>Panel Administrativo</h2>
+                <p class="login-subtitle">Acceso solo para administradores</p>
+                
+                <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                    <div class="input-wrapper">
+                        <label for="adminUsername">👤 Usuario</label>
+                        <input type="text" id="adminUsername" placeholder="Usuario administrador" required>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <label for="adminPassword">🔒 Contraseña</label>
+                        <input type="password" id="adminPassword" placeholder="Contraseña" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span>Acceder como Admin</span>
+                        <div class="btn-shine"></div>
+                    </button>
+                    
+                    <div id="adminLoginError" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== VISTA MESERO ==================== -->
+        <div id="waiterView" class="screen waiter-view">
+            <div class="view-header">
+                <button class="back-btn" onclick="logout()">
+                    <span>←</span> Cerrar Sesión
+                </button>
+                
+                <div class="table-selector-wrapper">
+                    <label>🍽️ Mesa:</label>
+                    <select id="tableNumber" class="table-select">
+                        <option value="">Seleccionar</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="waiter-content">
+                <div class="menu-section">
+                    <div class="menu-tabs">
+                        <button class="tab-btn active" onclick="showCategory('comidas')">
+                            🍔 Comidas
+                        </button>
+                        <button class="tab-btn" onclick="showCategory('bebidas')">
+                            🥤 Bebidas
+                        </button>
+                        <button class="tab-btn" onclick="showCategory('cervezas')">
+                            🍺 Cervezas
+                        </button>
+                    </div>
+                    
+                    <div id="menuContainer" class="menu-grid"></div>
+                </div>
+                
+                <div class="cart-section">
+                    <div class="cart-header">
+                        <h3>📋 Pedido Actual</h3>
+                        <div class="cart-badge" id="cartCount">0</div>
+                    </div>
+                    
+                    <div id="cartItems" class="cart-items"></div>
+                    
+                    <div class="cart-footer">
+                        <div class="cart-total">
+                            <span>Total:</span>
+                            <span id="cartTotal" class="total-amount">Bs. 0.00</span>
+                        </div>
+                        <button id="sendOrderBtn" class="btn-send" onclick="sendOrder()">
+                            <span>📤 Enviar a Cocina</span>
+                            <div class="btn-shine"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== VISTA COCINA ==================== -->
+        <div id="kitchenView" class="screen kitchen-view">
+            <div class="view-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span>←</span> Volver
+                </button>
+                <div class="orders-badge-wrapper">
+                    <span>📋 Pedidos Pendientes</span>
+                    <div class="badge-count" id="ordersBadge">0</div>
+                </div>
+            </div>
+            
+            <div id="ordersContainer" class="orders-grid"></div>
+        </div>
+
+        <!-- ==================== VISTA CAJA ==================== -->
+        <div id="cashierView" class="screen cashier-view">
+            <div class="view-header">
+                <button class="back-btn" onclick="logoutCashier()">
+                    <span>←</span> Cerrar Sesión
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card card-blue">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-content">
+                        <h3 id="totalOrders">0</h3>
+                        <p>Pedidos Totales</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card card-green">
+                    <div class="stat-icon">💵</div>
+                    <div class="stat-content">
+                        <h3 id="totalSales">Bs. 0.00</h3>
+                        <p>Ventas Totales</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card card-orange">
+                    <div class="stat-icon">🍽️</div>
+                    <div class="stat-content">
+                        <h3 id="totalFoods">0</h3>
+                        <p>Comidas</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card card-purple">
+                    <div class="stat-icon">🥤</div>
+                    <div class="stat-content">
+                        <h3 id="totalDrinks">0</h3>
+                        <p>Bebidas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE REPORTES -->
+            <div class="reports-section">
+                <div class="reports-header">
+                    <h3>📊 Generar Informes de Ventas</h3>
+                    <p class="reports-subtitle">Descarga reportes detallados por período</p>
+                </div>
+                
+                <div class="reports-grid">
+                    <div class="report-card" onclick="generateReport('daily')">
+                        <div class="report-icon">📅</div>
+                        <h4>Informe Diario</h4>
+                        <p>Ventas del día actual</p>
+                        <button class="btn-report">
+                            <span>Generar PDF</span>
+                            <div class="btn-shine"></div>
+                        </button>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('weekly')">
+                        <div class="report-icon">📆</div>
+                        <h4>Informe Semanal</h4>
+                        <p>Últimos 7 días</p>
+                        <button class="btn-report">
+                            <span>Generar PDF</span>
+                            <div class="btn-shine"></div>
+                        </button>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('monthly')">
+                        <div class="report-icon">🗓️</div>
+                        <h4>Informe Mensual</h4>
+                        <p>Mes actual completo</p>
+                        <button class="btn-report">
+                            <span>Generar PDF</span>
+                            <div class="btn-shine"></div>
+                        </button>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('yearly')">
+                        <div class="report-icon">📊</div>
+                        <h4>Informe Anual</h4>
+                        <p>Año completo</p>
+                        <button class="btn-report">
+                            <span>Generar PDF</span>
+                            <div class="btn-shine"></div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="report-info">
+                    <div class="info-box">
+                        <span class="info-icon">ℹ️</span>
+                        <p>Los informes incluyen: Total de ventas, cantidad de pedidos, productos más vendidos, promedio de ticket y gráficos comparativos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cashier-content">
+                <h3>📜 Historial de Pedidos</h3>
+                <div id="completedOrdersList" class="orders-list"></div>
+            </div>
+        </div>
+
+        <!-- ==================== VISTA ADMIN ==================== -->
+        <div id="adminView" class="screen admin-view">
+            <div class="view-header">
+                <button class="back-btn" onclick="logoutAdmin()">
+                    <span>←</span> Cerrar Sesión
+                </button>
+                <h2>⚙️ Panel de Administración</h2>
+            </div>
+
+            <div class="admin-controls">
+                <button class="btn-add" onclick="showAddItemModal()">
+                    <span>➕ Agregar Producto</span>
+                    <div class="btn-shine"></div>
+                </button>
+                
+                <div class="category-filters">
+                    <button class="filter-btn active" onclick="filterMenuAdmin('all')">Todos</button>
+                    <button class="filter-btn" onclick="filterMenuAdmin('comidas')">🍔 Comidas</button>
+                    <button class="filter-btn" onclick="filterMenuAdmin('bebidas')">🥤 Bebidas</button>
+                    <button class="filter-btn" onclick="filterMenuAdmin('cervezas')">🍺 Cervezas</button>
+                </div>
+            </div>
+
+            <div id="adminMenuList" class="admin-menu-grid"></div>
+        </div>
+
+        <!-- ==================== MODAL AGREGAR/EDITAR PRODUCTO ==================== -->
+        <div id="itemModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Agregar Producto</h2>
+                    <button class="close-modal" onclick="closeItemModal()">✕</button>
+                </div>
+                
+                <form id="itemForm" onsubmit="saveMenuItem(event)">
+                    <div class="input-wrapper">
+                        <label for="itemIcon">Ícono (emoji)</label>
+                        <input type="text" id="itemIcon" placeholder="🍔" required maxlength="2">
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <label for="itemName">Nombre del producto</label>
+                        <input type="text" id="itemName" placeholder="Ej: Hamburguesa Especial" required>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <label for="itemPrice">Precio (Bs.)</label>
+                        <input type="number" id="itemPrice" placeholder="0.00" step="0.01" required>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <label for="itemCategory">Categoría</label>
+                        <select id="itemCategory" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="comidas">🍔 Comidas</option>
+                            <option value="bebidas">🥤 Bebidas</option>
+                            <option value="cervezas">🍺 Cervezas</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span id="btnSaveText">Guardar Producto</span>
+                        <div class="btn-shine"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
